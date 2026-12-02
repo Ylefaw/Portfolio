@@ -1,5 +1,6 @@
 (() => {
   const projects = window.portfolioProjects || [];
+  const videoDriveUrl = "https://drive.google.com/drive/u/0/folders/1VYm0s7qoaXnDJqLoAzFBPt9AyUF-CnJ7";
   const currentLanguage = () => document.documentElement.lang === "en" ? 1 : 0;
   const text = value => Array.isArray(value) ? value[currentLanguage()] : value;
 
@@ -16,41 +17,28 @@
     const category = grid.dataset.projectCategory;
     const isVideoPage = category === "video";
     projects.filter(project => project.category === category).forEach(project => {
-      const card = document.createElement(project.videoDownload ? "article" : "a");
+      const isVideoProject = project.category === "video";
+      const card = document.createElement(isVideoProject ? "article" : "a");
       card.className = "project-gallery-card interactive-hover";
-      if (!project.videoDownload) {
+      if (!isVideoProject) {
         card.href = `projet.html?projet=${encodeURIComponent(project.id)}`;
       }
 
       const image = document.createElement("img");
       image.src = project.image;
       image.alt = text(project.title);
-      if (project.videoDownload && !isVideoPage) {
-        const posterLink = document.createElement("a");
-        posterLink.className = "project-video-poster-link";
-        posterLink.href = project.videoDownload;
-        posterLink.download = "";
-        posterLink.setAttribute("aria-label", text([
-          `Télécharger la vidéo « ${text(project.title)} »`,
-          `Download the “${text(project.title)}” video`
-        ]));
-        posterLink.append(image);
-        card.append(posterLink);
-      } else {
-        card.append(image);
-      }
+      card.append(image);
       card.append(translatedElement("h2", project.title), translatedElement("p", project.summary));
-      if (project.videoDownload) {
+      if (isVideoProject) {
         const details = translatedElement("a", ["Voir le projet →", "Explore the project →"], "project-open");
         details.href = isVideoPage
-          ? "https://drive.google.com/drive/u/0/folders/1VYm0s7qoaXnDJqLoAzFBPt9AyUF-CnJ7"
+          ? videoDriveUrl
           : `projet.html?projet=${encodeURIComponent(project.id)}`;
         card.append(details);
-        if (!isVideoPage) {
-          const download = translatedElement("a", ["Télécharger la vidéo ↗", "Download video ↗"], "project-download-link");
-          download.href = project.videoDownload;
-          download.download = "";
-          card.append(download);
+        if (isVideoPage) {
+          const projectDetails = translatedElement("a", ["Détails du projet →", "Project details →"], "project-open");
+          projectDetails.href = `projet.html?projet=${encodeURIComponent(project.id)}`;
+          card.append(projectDetails);
         }
       } else {
         card.append(translatedElement("span", ["Voir le processus →", "Explore the process →"], "project-open"));
@@ -92,25 +80,10 @@
   hero.className = "project-detail-hero";
   const heroMedia = document.createElement("div");
   heroMedia.className = "project-hero-media";
-  if (project.videoDownload) {
-    const posterLink = document.createElement("a");
-    posterLink.href = project.videoDownload;
-    posterLink.download = "";
-    posterLink.setAttribute("aria-label", text([
-      `Télécharger la vidéo « ${text(project.title)} »`,
-      `Download the “${text(project.title)}” video`
-    ]));
-    const poster = document.createElement("img");
-    poster.src = project.image;
-    poster.alt = text(["Télécharger la vidéo du projet", "Download the project video"]);
-    posterLink.append(poster);
-    heroMedia.append(posterLink);
-  } else {
-    const image = document.createElement("img");
-    image.src = project.image;
-    image.alt = text(project.title);
-    heroMedia.append(image);
-  }
+  const heroImage = document.createElement("img");
+  heroImage.src = project.image;
+  heroImage.alt = text(project.title);
+  heroMedia.append(heroImage);
   const intro = document.createElement("div");
   intro.append(
     translatedElement("p", ["Le brief", "The brief"], "section-index"),
@@ -118,18 +91,6 @@
     translatedElement("p", ["Le projet", "The project"], "section-index"),
     translatedElement("p", project.overview)
   );
-  if (project.videoDownload) {
-    const download = translatedElement("a", ["Télécharger la vidéo ↗", "Download video ↗"], "project-download-link");
-    download.href = project.videoDownload;
-    download.download = "";
-    intro.append(
-      download,
-      translatedElement("p", [
-        "Après le téléchargement, ouvrez le fichier avec le lecteur vidéo de votre choix.",
-        "After downloading, open the file in your preferred video player."
-      ], "project-download-hint")
-    );
-  }
   hero.append(heroMedia, intro);
 
   const process = document.createElement("div");
@@ -159,7 +120,7 @@
       `Afficher le visuel ${index + 1} dans la présentation du projet`,
       `Show visual ${index + 1} in the project presentation`
     ]));
-    button.setAttribute("aria-pressed", String(!project.videoDownload && source === project.image));
+    button.setAttribute("aria-pressed", String(project.category !== "video" && source === project.image));
 
     const image = document.createElement("img");
     image.src = source;
@@ -202,9 +163,14 @@
     details
   );
 
-  if (project.repo || project.booklet) {
+  if (project.repo || project.booklet || project.category === "video") {
     const resources = document.createElement("div");
     resources.className = "project-navigation";
+    if (project.category === "video") {
+      const drive = translatedElement("a", ["Voir le projet →", "Explore the project →"]);
+      drive.href = videoDriveUrl;
+      resources.append(drive);
+    }
     if (project.repo) {
       const repository = translatedElement("a", ["Consulter le projet GitHub ↗", "View the GitHub project ↗"]);
       repository.href = project.repo;

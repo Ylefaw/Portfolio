@@ -93,7 +93,7 @@ window.portfolioProjects = [
   },
   {
     id: "zestivo-backstage", category: "video", title: ["Backstage Zestivo", "Zestivo behind the scenes"], year: "2025",
-    image: "../Image_works/zestivo/mockups_zestivo.png", videoDownload: "https://github.com/Ylefaw/Portfolio/releases/latest/download/Backstage_Zestivo.mp4",
+    image: "../Image_works/zestivo/mockups_zestivo.png",
     summary: ["Un aperçu de l’équipe derrière la marque fictive Zestivo.", "A look at the team behind the fictional Zestivo brand."],
     brief: ["Présenter l’équipe à l’origine du projet universitaire Zestivo.", "Introduce the team behind the university Zestivo project."],
     projectKind: ["Projet collectif", "Group project"],
@@ -107,7 +107,7 @@ window.portfolioProjects = [
   },
   {
     id: "plus-maintenant", category: "video", title: ["Plus Maintenant", "Plus Maintenant"], year: "2025",
-    image: "../Image_works/plus_maintenant.png", videoDownload: "https://github.com/Ylefaw/Portfolio/releases/latest/download/Plus_Maintenant.mp4",
+    image: "../Image_works/plus_maintenant.png",
     summary: ["Un clip dont la composition sonore et les choix visuels sont pensés ensemble.", "A music video shaped jointly through its soundtrack and visual direction."],
     brief: ["Créer un clip dont la bande sonore et les choix artistiques accompagnent le récit.", "Create a music video whose soundtrack and artistic choices support the story."],
     projectKind: ["Projet individuel", "Individual project"],
@@ -121,7 +121,7 @@ window.portfolioProjects = [
   },
   {
     id: "unigen-video", category: "video", title: ["Vidéo promotionnelle UniGen", "UniGen promotional video"], year: "2025",
-    image: "../Image_works/unigen/graphiques_unigen.png", videoDownload: "https://github.com/Ylefaw/Portfolio/releases/latest/download/Video_Unigen.mp4",
+    image: "../Image_works/unigen/graphiques_unigen.png",
     summary: ["Une vidéo de sensibilisation qui fait évoluer un récit des commentaires discriminatoires vers le soutien.", "An awareness video moving from discriminatory comments towards support."],
     brief: ["Présenter UniGen et sensibiliser aux discriminations subies par les personnes atteintes d’albinisme.", "Introduce UniGen and raise awareness of discrimination faced by people with albinism."],
     projectKind: ["Projet collectif", "Group project"],
@@ -135,7 +135,7 @@ window.portfolioProjects = [
   },
   {
     id: "zestivo-publicite", category: "video", title: ["Publicité Zestivo", "Zestivo advertisement"], year: "2025",
-    image: "../Image_works/zestivo/poster_zestivo.png", videoDownload: "https://github.com/Ylefaw/Portfolio/releases/latest/download/Publicite_Zestivo.mp4",
+    image: "../Image_works/zestivo/poster_zestivo.png",
     summary: ["Une courte publicité qui présente une marque fictive de bière aux agrumes.", "A short advertisement for a fictional citrus beer brand."],
     brief: ["Présenter Zestivo, une marque fictive de bière au citron vert et aux agrumes.", "Present Zestivo, a fictional lime and citrus beer brand."],
     projectKind: ["Projet collectif", "Group project"],
@@ -149,7 +149,7 @@ window.portfolioProjects = [
   },
   {
     id: "mmi-ssion", category: "video", title: ["MMI-ssion", "MMI-ssion"], year: ["À préciser", "To be confirmed"],
-    image: "../Image_works/logo-mmission.png", videoDownload: "https://github.com/Ylefaw/Portfolio/releases/latest/download/MMI-ssion.mp4",
+    image: "../Image_works/logo-mmission.png",
     summary: ["Une découverte de la formation MMI racontée comme une aventure.", "An introduction to the MMI degree told as an adventure."],
     brief: ["Présenter la formation MMI comme une aventure menée par des étudiants à la recherche de leur diplôme.", "Present the MMI degree as an adventure, following students in search of their diploma."],
     projectKind: ["Projet collectif", "Group project"],
