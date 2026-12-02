@@ -14,6 +14,7 @@
 
   document.querySelectorAll("[data-project-category]").forEach(grid => {
     const category = grid.dataset.projectCategory;
+    const isVideoPage = category === "video";
     projects.filter(project => project.category === category).forEach(project => {
       const card = document.createElement(project.videoDownload ? "article" : "a");
       card.className = "project-gallery-card interactive-hover";
@@ -24,7 +25,7 @@
       const image = document.createElement("img");
       image.src = project.image;
       image.alt = text(project.title);
-      if (project.videoDownload) {
+      if (project.videoDownload && !isVideoPage) {
         const posterLink = document.createElement("a");
         posterLink.className = "project-video-poster-link";
         posterLink.href = project.videoDownload;
@@ -41,11 +42,16 @@
       card.append(translatedElement("h2", project.title), translatedElement("p", project.summary));
       if (project.videoDownload) {
         const details = translatedElement("a", ["Voir le projet →", "Explore the project →"], "project-open");
-        details.href = `projet.html?projet=${encodeURIComponent(project.id)}`;
-        const download = translatedElement("a", ["Télécharger la vidéo ↗", "Download video ↗"], "project-download-link");
-        download.href = project.videoDownload;
-        download.download = "";
-        card.append(details, download);
+        details.href = isVideoPage
+          ? "https://drive.google.com/drive/u/0/folders/1VYm0s7qoaXnDJqLoAzFBPt9AyUF-CnJ7"
+          : `projet.html?projet=${encodeURIComponent(project.id)}`;
+        card.append(details);
+        if (!isVideoPage) {
+          const download = translatedElement("a", ["Télécharger la vidéo ↗", "Download video ↗"], "project-download-link");
+          download.href = project.videoDownload;
+          download.download = "";
+          card.append(download);
+        }
       } else {
         card.append(translatedElement("span", ["Voir le processus →", "Explore the process →"], "project-open"));
       }
